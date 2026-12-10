@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de caso Daniela</title>
+<meta name="claude:search" content="Actividad interactiva de estudio de caso sobre pensamiento crítico: el usuario acompaña a Daniela, una coordinadora de proyectos, en seis decisiones frente a una convocatoria con pocos inscritos. Cada elección muestra una explicación y al final se ven y descargan los resultados en PDF. Estilo de tarjetas blancas sobre gris con acento rojo, pensado para incrustarse en Genially.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cercana y clara, como el resto del aplicativo Ruta de Empleabilidad
+   IDEA: una ficha de estudio de caso que se lee por bloques y luego se resuelve decisión a decisión
+   PICTURE: Daniela ilustrada frente a su convocatoria; un medidor de inscritos y señales del problema
+   COLOUR and TYPE: estilo de la Ruta (Mulish, gris #ebebeb, tarjetas blancas, rojo Univalle #d0202e)
+   LAYOUT: una sola columna tipo app, pensada para incrustarse en Genially */
+:root{
+  --bg:#ebebeb; --surface:#ffffff; --surface-2:#f3f1ee; --line:rgba(44,38,32,.16);
+  --fg:#2c2620; --muted:#6b6155; --accent:#d0202e; --accent-dark:#a8141f; --accent-ink:#ffffff; --accent-soft:#f6dfe0;
+  --ok:#1f7a4a; --ok-soft:#e3f2e9; --mid:#d97706; --navy:#1f2a44; --navy-ink:#ffffff; --sun:#f5b82e;
+  --f:"Mulish", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --ok:#6fd39d; --ok-soft:#173126; --mid:#f5a524; --navy:#26344f; --navy-ink:#ffffff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --ok:#6fd39d; --ok-soft:#173126; --mid:#f5a524; --navy:#26344f; --navy-ink:#ffffff; color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f);overflow-x:clip;padding:16px 16px 32px}
+.wrap{display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.75rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:16px}
+button,input{font:inherit}
+.btn{border:1px solid var(--accent);border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover:not(:disabled){background:var(--accent-soft)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.end{justify-content:flex-end}
+.between{justify-content:space-between}
+.tag{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;background:var(--accent);color:var(--accent-ink)}
+.tag.navy{background:var(--navy);color:var(--navy-ink)}
+.tag.sun{background:var(--sun);color:#2c2620}
+.tag.plum{background:#5b3f9e;color:#fff}
+.ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Pensamiento crítico</span>
+    <h1>Estudio de caso: la convocatoria de Daniela</h1>
+  </header>
+  <main id="view" aria-live="polite" style="display:flex;flex-direction:column;gap:18px"></main>
+</div>
+
+<style>
+.splash{align-items:flex-start;padding:clamp(24px,5vw,44px)}
+.splash h2{font-size:1.6rem;max-width:22em}
+.splash p{max-width:62ch}
+.big-ic{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.big-ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tip{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.splash .row{align-self:stretch}
+.cbar{align-self:stretch;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:count 10s linear forwards}
+@keyframes count{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.cbar{display:none}}
+</style>
+<template id="inicio">
+  <section class="panel splash">
+    <span class="big-ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
+    <span class="eyebrow">Actividad</span>
+    <h2>Es tiempo de poner en práctica tus conocimientos</h2>
+    <p>Acompaña a Daniela en una semana difícil y ayúdala a tomar decisiones pensando de manera crítica.</p>
+    <p class="tip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span><b>Si estás desde el celular,</b> amplía la pantalla para visualizar bien la actividad.</span></p>
+    <div class="cbar" aria-hidden="true"><i></i></div>
+    <div class="row end"><button class="btn" id="go" type="button">Ver el caso</button></div>
+  </section>
+</template>
+
+<style>
+.who{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center}
+.who .name{font-size:1.35rem;font-weight:800;line-height:1.15;color:var(--navy)}
+:root[data-theme="dark"] .who .name{color:#c9d6ee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .who .name{color:#c9d6ee}}
+.who .name span{display:block;font-size:.875rem;font-weight:600;color:var(--muted)}
+.who svg{width:100%;height:auto;display:block}
+mark{background:none;color:var(--accent);font-weight:800}
+.meter{display:flex;flex-direction:column;gap:8px;background:var(--surface-2);border-radius:10px;padding:14px 16px}
+.meter .nums{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.meter .now{font-size:2.4rem;font-weight:800;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.meter .goal{font-weight:700;color:var(--muted)}
+.meter .track{height:12px;border-radius:6px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.meter .track i{display:block;height:100%;width:30%;background:var(--accent);border-radius:6px}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.signals li{display:flex;gap:10px;align-items:center;background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.95rem;font-weight:600;line-height:1.3}
+.thought{position:relative;background:var(--accent-soft);border-radius:16px;padding:16px 18px;font-size:1.2rem;font-weight:800;line-height:1.35;color:var(--accent)}
+.desafio{background:var(--navy);color:var(--navy-ink);border-color:transparent}
+.desafio p{font-size:1.1rem;line-height:1.45}
+.desafio b{color:var(--sun)}
+@media (max-width:560px){
+  .who{grid-template-columns:minmax(0,1fr)}
+  .who .fig{max-width:170px;margin:0 auto;order:-1}
+}
+</style>
+<template id="caso">
+  <section class="panel">
+    <span class="tag navy">La protagonista</span>
+    <div class="who">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="name">Daniela<span>Egresada de Comunicación Social · Coordinadora de proyectos</span></div>
+        <p>Daniela trabaja desde hace ocho meses en la <b>Fundación Camino Abierto</b>, una organización que acompaña a jóvenes emprendedores. Es su primer empleo y está a cargo de la convocatoria de un <b>taller gratuito de emprendimiento</b>, uno de los eventos más importantes del semestre.</p>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 180 200" role="img" aria-label="Ilustración de Daniela, preocupada frente a su computador">
+          <circle cx="90" cy="96" r="84" fill="#f6dfe0"/>
+          <circle cx="90" cy="30" r="20" fill="#2f2019"/>
+          <path d="M48 90c-4-42 18-62 42-62s48 18 42 62c-1 12 2 22 6 30H42c4-8 7-18 6-30z" fill="#2f2019"/>
+          <path d="M30 200c0-46 24-66 60-66s60 20 60 66z" fill="#1f2a44"/>
+          <path d="M76 134l14 22 14-22z" fill="#f5b82e"/>
+          <rect x="80" y="110" width="20" height="26" rx="8" fill="#c98e64"/>
+          <ellipse cx="90" cy="82" rx="31" ry="37" fill="#d9a074"/>
+          <path d="M60 74c2-24 18-36 34-34 14 2 24 12 26 26-16-2-30-10-36-20-6 12-14 22-24 28z" fill="#2f2019"/>
+          <path d="M72 82q6-3 12 0M96 82q6-3 12 0" stroke="#2c2018" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M71 73l12-3M109 73l-12-3" stroke="#2c2018" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M82 102q8-5 16 0" stroke="#8f3f36" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="44" y="160" width="92" height="40" rx="4" fill="#cfd6e0"/>
+          <rect x="50" y="166" width="80" height="28" rx="2" fill="#ffffff"/>
+          <rect x="56" y="184" width="10" height="6" fill="#d0202e"/>
+          <rect x="70" y="178" width="10" height="12" fill="#9db4cf"/>
+          <rect x="84" y="182" width="10" height="8" fill="#9db4cf"/>
+          <rect x="98" y="174" width="10" height="16" fill="#9db4cf"/>
+          <path d="M140 30h26v20h-14l-8 7v-7h-4z" fill="#ffffff" stroke="#2c2620" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M150 35v6M150 45v.5" stroke="#d0202e" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="tag">La situación</span>
+    <p>Faltan <b>siete días</b> para el taller y las inscripciones están muy por debajo de lo esperado:</p>
+    <div class="meter" role="img" aria-label="45 inscritos de 150 esperados, un 30 % de la meta">
+      <div class="nums"><span class="now">45</span><span class="goal">inscritos de 150 esperados</span></div>
+      <div class="track"><i></i></div>
+    </div>
+    <ul class="signals">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Siete días para el evento</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Su jefe le pide un plan para mañana</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>Faltan 105 inscritos para la meta</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <span class="tag plum">Lo primero que piensa</span>
+    <p>Al ver las cifras, Daniela siente un nudo en el estómago. Antes de analizar nada, aparece un pensamiento:</p>
+    <p class="thought">«Esto fue un fracaso y la culpa es mía».</p>
+  </section>
+
+  <section class="panel desafio">
+    <span class="tag sun">¿Cuál es el desafío?</span>
+    <p>Ayudar a Daniela a enfrentar el problema con <b>pensamiento crítico</b>: reconocer sus emociones, separar los <b>hechos</b> de las <b>interpretaciones</b> y tomar decisiones basadas en la evidencia.</p>
+  </section>
+
+  <div class="row end"><button class="btn" id="start" type="button">Comenzar</button></div>
+</template>
+
+<style>
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog .track{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.prog .fill{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.prog span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctx{background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.stmt{font-size:1.35rem;font-weight:700;line-height:1.3}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.opt span:last-child{padding-top:4px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .n{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong .n{background:var(--accent);color:var(--accent-ink)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fb.right{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.wrong{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.fb strong{font-size:1.05rem}
+.fb.right strong{color:var(--ok)}.fb.wrong strong{color:var(--accent)}
+</style>
+
+<style>
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.big{font-size:2.6rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big.hi{color:var(--ok)}.big.mid{color:var(--mid)}.big.lo{color:var(--accent)}
+.sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sum li{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.95rem}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.dot.right{background:var(--ok)}.dot.wrong{background:var(--accent)}
+.rule{border-radius:10px;background:var(--surface-2);padding:12px 14px}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;counter-reset:s}
+.path li{counter-increment:s;background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:600;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.path li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.dlbox{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.note{font-size:.9rem;color:var(--muted);min-height:1.4em}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const Q=[
+ {step:"Las emociones",short:"Reconocer la emoción",
+  ctx:"Daniela acaba de ver el reporte de inscripciones. Siente angustia y piensa: «Esto fue un fracaso y la culpa es mía».",
+  q:"¿Qué debería hacer Daniela en este momento?",
+  o:[
+   {t:"Escribirle de inmediato a su jefe para disculparse y proponer que se cancele el taller.",
+    f:"La angustia decidió por ella. Reaccionar de inmediato ante una emoción intensa suele llevar a decisiones que después cuesta revertir. Además, cancelar el taller sería resolver el problema antes de entenderlo."},
+   {t:"Reconocer que está angustiada, tomarse un momento y revisar la situación antes de responder.",ok:true,
+    f:"¡Muy bien! Reconocer la emoción no la hace desaparecer, pero evita que tome el control. Con un momento de pausa, Daniela puede pensar con más claridad y responder en lugar de reaccionar."},
+   {t:"No decir nada y esperar que las inscripciones suban en los últimos días.",
+    f:"Evitar el problema no lo resuelve; solo reduce el tiempo disponible para actuar. La incomodidad que se evita hoy suele volver mañana, más grande."}]},
+ {step:"Identificar el problema",short:"Describir el problema con hechos",
+  ctx:"Daniela respira, se toma un café y abre el reporte de inscripciones para mirar la situación con calma.",
+  q:"¿Cuál es la mejor forma de describir el problema?",
+  o:[
+   {t:"«La convocatoria fue un fracaso».",
+    f:"Es una interpretación cargada de emoción, no una descripción del problema. Además, no dice qué hay que resolver ni por dónde empezar."},
+   {t:"«La gente no está interesada en el emprendimiento».",
+    f:"Es una conclusión apresurada: da por hecho una causa sin tener evidencia. Si Daniela parte de ahí, buscará soluciones para un problema que quizás no existe."},
+   {t:"«Tenemos 45 inscritos de 150 a siete días del evento; necesitamos 105 más».",ok:true,
+    f:"¡Exacto! Esta descripción se basa en hechos concretos y medibles, y deja claro qué hay que lograr. Un problema bien definido es el primer paso para resolverlo."}]},
+ {step:"Analizar las causas",short:"Buscar las causas en los datos",
+  ctx:"Daniela ya sabe qué necesita lograr: 105 inscritos más en siete días. Ahora quiere entender por qué la convocatoria no ha llegado a la meta.",
+  q:"¿Qué debería hacer para encontrar las causas?",
+  o:[
+   {t:"Revisar los datos: por qué canal llegaron los inscritos, el alcance de cada publicación y las fechas de difusión.",ok:true,
+    f:"¡Muy bien! Al revisar los datos, Daniela descubre que el 80 % de los inscritos llegó por correo electrónico, aunque ese canal solo se usó una vez. La mayor parte de la difusión se hizo en Instagram, donde casi nadie se inscribió. Ahora tiene una causa respaldada por evidencia."},
+   {t:"Concluir que el diseño de las piezas no fue atractivo y pedir que las rehagan.",
+    f:"Es un supuesto sin comprobar. Daniela no tiene evidencia de que el diseño sea el problema, y podría invertir tiempo y esfuerzo en algo que no cambiaría el resultado."},
+   {t:"Preguntar a sus compañeros qué creen que salió mal y quedarse con la opinión más repetida.",
+    f:"Las opiniones de otros pueden aportar ideas, pero una opinión repetida no reemplaza la evidencia. Lo más confiable es contrastar esas ideas con los datos."}]},
+ {step:"Evaluar alternativas",short:"Comparar varias opciones",
+  ctx:"Los datos muestran que el 80 % de los inscritos llegó por correo electrónico, aunque ese canal solo se usó una vez. En Instagram, donde se concentró la difusión, casi nadie se inscribió.",
+  q:"¿Cómo debería decidir Daniela qué hacer?",
+  o:[
+   {t:"Usar todo el presupuesto restante en publicidad pagada en redes sociales.",
+    f:"Es la primera idea, no la mejor evaluada. Además, contradice lo que mostraron los datos: las redes sociales fueron el canal menos efectivo de esta convocatoria."},
+   {t:"Proponer que el taller se aplace para el próximo mes.",
+    f:"Aplazar puede ser una opción válida, pero elegirla sin compararla con otras es decidir a ciegas. Quizás hay alternativas que permiten cumplir la meta a tiempo."},
+   {t:"Listar varias opciones y compararlas según su costo, el tiempo que requieren y su posible alcance: reenviar el correo, contactar a docentes y organizaciones aliadas, ampliar el plazo de inscripción.",ok:true,
+    f:"¡Así es! Comparar alternativas con criterios claros permite elegir la mejor opción, e incluso combinar varias que se complementan. Así la decisión se apoya en el análisis y no en la primera idea."}]},
+ {step:"Tomar decisiones",short:"Explicar la decisión con evidencia",
+  ctx:"Después de comparar opciones, Daniela decide reenviar el correo a la base de datos y pedir apoyo a docentes y organizaciones aliadas. Ahora debe presentarle el plan a su jefe.",
+  q:"¿Cómo debería presentarlo?",
+  o:[
+   {t:"Presentar el plan sin mencionar por qué hubo pocos inscritos, para no quedar mal.",
+    f:"Detrás de esta decisión hay un supuesto: «si reconozco un error, voy a quedar mal». Ocultar la causa impide que el equipo aprenda de ella y que la próxima convocatoria evite el mismo problema."},
+   {t:"Explicar el diagnóstico con los datos, justificar por qué eligió esas acciones y proponer una meta para revisar en tres días.",ok:true,
+    f:"¡Muy bien! Explicar el razonamiento genera confianza y permite que otros aporten. Su jefe aprueba el plan y le sugiere contactar a un aliado más. Fijar una fecha de revisión también permite corregir a tiempo."},
+   {t:"Mostrarle varias opciones y pedirle que sea él quien decida.",
+    f:"Consultar está bien, pero Daniela tiene la información y el análisis. Delegar toda la decisión desaprovecha su trabajo y no le permite demostrar su criterio."}]},
+ {step:"Aprender de la experiencia",short:"Aprender de la experiencia",
+  ctx:"El día del taller llegan 128 personas. Esa noche, Daniela repasa lo que pasó durante la semana.",
+  q:"¿Cuál es la reflexión más útil para Daniela?",
+  o:[
+   {t:"«Revisar los datos antes de actuar me permitió encontrar la causa real. En la próxima convocatoria voy a usar varios canales desde el inicio. También noté que mi primer pensamiento, 'la culpa es mía', no me ayudaba a resolver nada».",ok:true,
+    f:"¡Exacto! Daniela revisa tanto el resultado como su forma de pensar. Así convierte la experiencia en un aprendizaje para el futuro y reconoce el pensamiento automático que casi la lleva a decidir sin analizar."},
+   {t:"«Me salvé por poco; ojalá no vuelva a pasar».",
+    f:"Esta reflexión no deja ningún aprendizaje. Sin revisar qué funcionó y qué no, es probable que la próxima convocatoria enfrente el mismo problema."},
+   {t:"«Fue suerte que el correo funcionara».",
+    f:"Atribuir el resultado a la suerte ignora las decisiones que lo hicieron posible: revisar los datos, comparar opciones y explicar el plan. Reconocer lo que funcionó permite repetirlo."}]}
+];
+const L="ABC",TITLE="La convocatoria de Daniela";
+const IDEA="Antes de actuar frente a un problema, separa lo que sientes, lo que pasa y lo que te dices sobre lo que pasa. Luego decide.";
+let st={screen:"intro",i:0,pick:Array(Q.length).fill(null)};
+const view=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const up=()=>window.scrollTo({top:0,behavior:"smooth"});
+const score=()=>st.pick.filter((p,k)=>p!==null&&Q[k].o[p].ok).length;
+function verdict(ok){const n=Q.length;
+  return ok===n?["Piensas con claridad","En todas las decisiones elegiste reconocer tus emociones, apoyarte en los hechos y decidir con base en la evidencia. Así se enfrenta un problema con pensamiento crítico."]
+   :ok>=4?["Vas por buen camino","La mayoría de tus decisiones se apoyaron en el análisis. Revisa los momentos en los que dudaste: ahí suelen esconderse las emociones o los supuestos que deciden por nosotros."]
+   :["Hay aspectos por fortalecer","Vuelve a intentarlo preguntándote en cada paso: ¿qué siento, qué pasa realmente y cuál es mi diálogo interno sobre eso que pasa?"];}
+
+let dl=null;
+try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(n=>{dl=n}).catch(()=>{})}catch(e){}
+
+let introT=0;
+function introView(){view.innerHTML="";view.appendChild(document.getElementById("inicio").content.cloneNode(true));
+  const go=()=>{clearTimeout(introT);if(st.screen!=="intro")return;st.screen="case";render();up()};
+  document.getElementById("go").onclick=go;introT=setTimeout(go,10000)}
+
+function caseView(){view.innerHTML="";view.appendChild(document.getElementById("caso").content.cloneNode(true));
+  document.getElementById("start").onclick=()=>{st.screen="q";st.i=0;render();up()}}
+
+function qView(){
+  const q=Q[st.i],p=st.pick[st.i],done=p!==null,pct=((st.i+(done?1:0))/Q.length)*100;
+  const opts=q.o.map((o,k)=>{let c="";if(done)c=k===p?(o.ok?"right":"wrong"):"dim";
+    return `<li><button class="opt ${c}" type="button" data-k="${k}" ${done?"disabled":""}><span class="n">${L[k]}</span><span>${esc(o.t)}</span></button></li>`}).join("");
+  let fb="";if(done){const o=q.o[p];fb=`<div class="fb ${o.ok?"right":"wrong"}"><strong>${o.ok?"Buena decisión":"Revisemos esta decisión"}</strong><p>${esc(o.f)}</p></div>`}
+  view.innerHTML=`<section class="panel">
+    <div class="prog"><span>Decisión ${st.i+1} de ${Q.length}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+    <span class="tag navy">${esc(q.step)}</span>
+    <p class="ctx">${esc(q.ctx)}</p>
+    <p class="stmt">${esc(q.q)}</p>
+    <ul class="opts">${opts}</ul>
+    ${fb}
+    <div class="row between">
+      <button class="btn ghost" type="button" id="back">${st.i===0?"Volver al caso":"Anterior"}</button>
+      ${done?`<button class="btn" type="button" id="next">${st.i<Q.length-1?"Siguiente decisión":"Ver mi resultado"}</button>`:""}
+    </div>
+  </section>`;
+  view.querySelectorAll(".opt:not(:disabled)").forEach(b=>b.onclick=()=>{st.pick[st.i]=+b.dataset.k;render();const f=view.querySelector(".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})});
+  document.getElementById("back").onclick=()=>{if(st.i===0)st.screen="case";else st.i--;render();up()};
+  const n=document.getElementById("next");if(n)n.onclick=()=>{if(st.i<Q.length-1)st.i++;else st.screen="end";render();up()};
+}
+
+function endView(){
+  const ok=score(),m=verdict(ok);
+  view.innerHTML=`<section class="panel">
+    <span class="eyebrow">Tu resultado</span>
+    <div class="score"><div class="big ${ok===Q.length?"hi":ok>=4?"mid":"lo"}">${ok} de ${Q.length}</div><h2>${m[0]}</h2></div>
+    <p>${m[1]}</p>
+    <ul class="sum">${Q.map((q,k)=>{const r=q.o[st.pick[k]].ok;return `<li><span class="dot ${r?"right":"wrong"}"></span><span><b>${k+1}. ${esc(q.step)}.</b> ${esc(q.q)} <span class="muted">${r?"Buena decisión":"Por revisar"}</span></span></li>`}).join("")}</ul>
+  </section>
+  <section class="panel">
+    <h2>El recorrido de Daniela</h2>
+    <p>Así enfrentó Daniela el problema con pensamiento crítico:</p>
+    <ol class="path">${Q.map(q=>`<li>${esc(q.short)}</li>`).join("")}</ol>
+    <div class="rule"><h3>Idea para llevar</h3><p style="margin-top:6px">${esc(IDEA)}</p></div>
+  </section>
+  <section class="panel">
+    <h2>Descarga tus resultados</h2>
+    <div class="dlbox">
+      <p>Guarda un documento PDF con tus decisiones y la explicación de cada una.</p>
+      <div class="row"><button class="btn" type="button" id="dl">Descargar mis resultados (PDF)</button></div>
+      <p class="note" id="note" role="status"></p>
+    </div>
+    <div class="row between"><button class="btn ghost" type="button" id="case">Volver al caso</button><button class="btn ghost" type="button" id="again">Intentarlo de nuevo</button></div>
+  </section>`;
+  document.getElementById("dl").onclick=download;
+  document.getElementById("again").onclick=()=>{st={screen:"q",i:0,pick:Array(Q.length).fill(null)};render();up()};
+  document.getElementById("case").onclick=()=>{st={screen:"case",i:0,pick:Array(Q.length).fill(null)};render();up()};
+}
+
+function today(){return new Date().toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})}
+
+function buildPDF(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"});
+  const W=210,M=18,TW=W-2*M;let y=0;
+  const red=[208,32,46],ink=[44,38,32],mut=[107,97,85],green=[31,122,74],navy=[31,42,68];
+  const need=h=>{if(y+h>282){doc.addPage();y=20}};
+  const para=(t,size,style,color,gap)=>{doc.setFont("helvetica",style);doc.setFontSize(size);doc.setTextColor(...color);
+    const lines=doc.splitTextToSize(t,TW),lh=size*0.42;lines.forEach(l=>{need(lh);doc.text(l,M,y);y+=lh});y+=gap||0};
+  doc.setFillColor(...red);doc.rect(0,0,W,30,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("RUTA DE EMPLEABILIDAD  ·  PENSAMIENTO CRÍTICO",M,11);
+  doc.setFontSize(18);doc.text("Mis resultados: la convocatoria de Daniela",M,22);
+  y=40;
+  para("Fecha: "+today(),11,"normal",mut,5);
+  const ok=score(),m=verdict(ok);
+  para(ok+" de "+Q.length+" decisiones acertadas",20,"bold",ok===Q.length?green:ok>=4?[217,119,6]:red,2);
+  para(m[0],13,"bold",ink,1);para(m[1],10.5,"normal",ink,6);
+  Q.forEach((q,k)=>{const o=q.o[st.pick[k]];
+    need(30);doc.setDrawColor(220,214,206);doc.line(M,y-2,W-M,y-2);y+=4;
+    para("Decisión "+(k+1)+" · "+q.step,9.5,"bold",red,1);
+    para(q.q,12,"bold",ink,2);
+    para("Tu decisión:",10,"bold",mut,0.5);para(o.t,10.5,"normal",ink,2);
+    para(o.ok?"Buena decisión":"Revisemos esta decisión",10,"bold",o.ok?green:red,0.5);para(o.f,10.5,"normal",ink,5);});
+  need(30);doc.setDrawColor(220,214,206);doc.line(M,y-2,W-M,y-2);y+=4;
+  para("El recorrido de Daniela",12,"bold",navy,1.5);
+  para(Q.map((q,k)=>(k+1)+". "+q.short).join("   "),10.5,"normal",ink,5);
+  para("Idea para llevar",12,"bold",navy,1.5);para(IDEA,10.5,"normal",ink,0);
+  return doc.output("blob");
+}
+
+async function download(){
+  const b=document.getElementById("dl"),note=document.getElementById("note");
+  if(!window.jspdf){note.textContent="No fue posible preparar el documento. Revisa tu conexión y vuelve a intentarlo.";return}
+  b.disabled=true;note.textContent="Preparando tu documento...";
+  const name="Resultados - "+TITLE+".pdf";
+  try{
+    const blob=buildPDF();
+    if(dl){
+      try{await dl.save({filename:name,data:blob});note.textContent="Listo. Tus resultados se guardaron."}
+      catch(e){const c=e&&e.code;
+        note.textContent=c==="declined"?"Cancelaste la descarga. Puedes intentarlo de nuevo cuando quieras."
+          :c==="rate_limited"?"Espera un momento y vuelve a intentarlo."
+          :c==="host_unavailable"?"Esta aplicación no permite guardar archivos. Abre la actividad en un navegador o en un computador para descargarla."
+          :"No fue posible descargar el documento en esta vista."}
+    }else{
+      const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),4000);note.textContent="Si la descarga no comienza, revisa los permisos de tu navegador."}
+  }catch(e){note.textContent="Ocurrió un problema al preparar el documento. Intenta de nuevo."}
+  b.disabled=false;
+}
+
+function render(){if(st.screen==="intro")introView();else if(st.screen==="case")caseView();else if(st.screen==="q")qView();else endView()}
+render();
+}
+</script>
+</body>
+</html>
